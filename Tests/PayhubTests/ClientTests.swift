@@ -61,7 +61,7 @@ final class ClientTests: XCTestCase {
 
     func test401MapsToAuthentication() async throws {
         StubProtocol.responder = { _ in
-            (401, [:], Data("""{"error":{"code":"hub.unauthenticated","message":"no"}}""".utf8))
+            (401, [:], Data("{\"error\":{\"code\":\"hub.unauthenticated\",\"message\":\"no\"}}".utf8))
         }
         let c = try makeClient()
         do {
@@ -78,9 +78,9 @@ final class ClientTests: XCTestCase {
         StubProtocol.responder = { _ in
             n += 1
             return n == 1
-                ? (503, [:], Data("""{"error":{"code":"hub.unavailable","message":"x"}}""".utf8))
+                ? (503, [:], Data("{\"error\":{\"code\":\"hub.unavailable\",\"message\":\"x\"}}".utf8))
                 : (200, ["Content-Type": "application/json"],
-                   Data("""{"status":"ok","psps":["sadad"]}""".utf8))
+                   Data("{\"status\":\"ok\",\"psps\":[\"sadad\"]}".utf8))
         }
         let c = try makeClient(maxRetries: 2)
         let h = try await c.health.check()
