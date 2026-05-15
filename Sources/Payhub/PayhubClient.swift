@@ -4,7 +4,7 @@
 import Foundation
 
 public actor PayhubClient {
-    public static let version = "1.0.0"
+    public static let version = "1.2.0"
     public static let defaultBaseURL = URL(string: "https://app.payhub.ly")!
 
     private let apiKey: String
@@ -162,7 +162,11 @@ public actor PayhubClient {
                    attempt + 1 < attempts {
                     let waitMs = retryAfter.map { $0 * 1000 } ?? backoffMs(attempt: attempt)
                     try await Task.sleep(nanoseconds: UInt64(waitMs) * 1_000_000)
-                    lastErr = apiErr
+                    // Only `PayhubError` cases drive the retry loop's
+                    // accumulator; typed merchant errors (validation /
+                    // mfa-required) are 4xx-only and never reach the
+                    // retry-eligible branch above.
+                    if let pe = apiErr as? PayhubError { lastErr = pe }
                     continue
                 }
                 throw apiErr

@@ -112,6 +112,28 @@
       "tolerance_seconds": 300,
       "header": "t=1730000000,v1=1e242ba659cdb30bc6f575b3f0ab51796819a277bd1e26a39c9bedb81699fdbd",
       "expect": "ok"
+    },
+    {
+      "name": "paylink_paid_body",
+      "description": "Pay-link event body (`paylink.paid`). Locks the forward-compatibility property: SDK verifiers must accept unknown event_type strings and produce a typed Event for them, not reject the delivery.",
+      "secret_hex": "5e8843f7a2c1bd9e0f4e7c5b1a9d2f3e6c8b4a1f7d9e2c3b5a8f1d4e7c9b2a3f",
+      "body_b64": "eyJpZCI6ImV2dF8zIiwidHlwZSI6InBheWxpbmsucGFpZCIsInBheW1lbnRfaWQiOiJwYXlfMiIsInByZXZfc3RhdHVzIjoicmVxdWlyZXNfYWN0aW9uIiwibmV3X3N0YXR1cyI6InN1Y2NlZWRlZCIsInBheWxvYWQiOnsicGF5X2xpbmtfaWQiOiJwbF8xIiwic2hvcnRfdG9rZW4iOiJhYmMxMjNkZWY0NTYiLCJhbW91bnRfbWlub3IiOjQ1MDAsImN1cnJlbmN5IjoiTFlEIn19",
+      "timestamp": 1730000000,
+      "now": 1730000000,
+      "tolerance_seconds": 300,
+      "header": "t=1730000000,v1=efe0c20719b2730da6dadade0643dc307a9042e3e897f4edb0d985d4243da29c",
+      "expect": "ok"
+    },
+    {
+      "name": "aggregator_payload_body",
+      "description": "Aggregator (sub-merchant) delivery: `event.payload` carries `sub_merchant_id` and `sub_merchant_code`. SDK verifiers must treat these as opaque pass-through keys — the HMAC scheme is unchanged from the parent-scoped case. Locks the forward-compatibility property for installs that adopt the aggregator pattern after upgrading their SDK.",
+      "secret_hex": "5e8843f7a2c1bd9e0f4e7c5b1a9d2f3e6c8b4a1f7d9e2c3b5a8f1d4e7c9b2a3f",
+      "body_b64": "eyJpZCI6ImV2dF80IiwidHlwZSI6InBheW1lbnQuc3VjY2VlZGVkIiwicGF5bWVudF9pZCI6InBheV8zIiwicHJldl9zdGF0dXMiOiJyZXF1aXJlc19hY3Rpb24iLCJuZXdfc3RhdHVzIjoic3VjY2VlZGVkIiwicGF5bG9hZCI6eyJzdWJfbWVyY2hhbnRfaWQiOiI3YzFkM2E0ZS01ZjEyLTRkMzEtOWIxYy0xMmEzYjRjNWQ2ZTciLCJzdWJfbWVyY2hhbnRfY29kZSI6InNob3AtZWFzdC10cmlwb2xpIiwicHNwX3JlZiI6Ijk5MTgyIiwiYW1vdW50X21pbm9yIjo0NTAwLCJjdXJyZW5jeSI6IkxZRCJ9fQ==",
+      "timestamp": 1730000000,
+      "now": 1730000000,
+      "tolerance_seconds": 300,
+      "header": "t=1730000000,v1=5b773da6f7cfdb1a4b7be88f8dc418f992401cfa00a470bc8998582c68a4d19e",
+      "expect": "ok"
     }
   ]
 }
